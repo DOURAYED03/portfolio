@@ -9,27 +9,32 @@ This repository contains the source code for my developer portfolio. The applica
 ## Tech stack
 
 - React 19
-- Vite
+- Vite 8
 - TypeScript
 - Tailwind CSS 4
+- npm (single canonical lockfile)
 
 ## Getting started
 
 ### Prerequisites
 
-- Node.js (current LTS recommended)
-- npm
+- Node.js 22.12 or newer in the Node.js 22 line
+- npm (bundled with Node.js)
+
+The repository pins the Node.js toolchain through [mise](https://mise.jdx.dev/).
 
 ### Install and run
 
 ```bash
 git clone https://github.com/DOURAYED03/portfolio.git
 cd portfolio
-npm install
+npm ci
 npm run dev
 ```
 
 Vite prints the local development URL in the terminal.
+
+Use `npm install` when intentionally changing dependencies; commit the resulting `package-lock.json` with the `package.json` change. Use `npm ci` for reproducible clean installs.
 
 ### Production build
 
@@ -42,17 +47,19 @@ npm run preview
 
 ```text
 .
+├── .figma/          # Figma Make workspace and deployment scripts
 ├── public/          # Static assets
 ├── src/             # Application source
 ├── index.html
 ├── package.json
+├── package-lock.json
 ├── tsconfig.json
 └── vite.config.ts
 ```
 
 ## Quality checks
 
-Run `npm run build` before publishing changes. Use the package manager and lockfile selected by the project; avoid maintaining multiple competing lockfiles.
+Run `npm ci` followed by `npm run build` before publishing changes. The Figma Make install, development, formatting, and deployment scripts use the same npm toolchain and lockfile.
 
 ## Deployment
 
@@ -61,7 +68,7 @@ The production output is generated in `dist/`. Deploy that directory to a static
 ## Maintenance notes
 
 - Do not commit `node_modules/` or local environment files.
-- Keep one authoritative package lockfile.
+- Keep `package-lock.json` as the single authoritative dependency lockfile.
 - Keep personal documents and contact details public only when intentionally shared.
 - Add screenshots and a live-demo link after verifying the deployed site.
 
