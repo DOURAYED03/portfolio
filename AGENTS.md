@@ -18,8 +18,9 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
+- `package-lock.json` - Canonical npm dependency lockfile; use `npm ci` for clean installs
 - `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+- `.mise.toml` - Node.js toolchain version
 
 ## Dependencies
 
@@ -27,6 +28,7 @@ This is the canonical project structure. Start with task-relevant files below. O
 - Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
 - Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
 - Formatting: oxfmt
+- Package manager: npm; do not introduce a second lockfile without an explicit migration
 
 ## Styling
 
